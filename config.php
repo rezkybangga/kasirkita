@@ -18,10 +18,20 @@ $options = [
 ];
 
 if ($useSsl === 'true' || $useSsl === '1' || $useSsl === 'required') {
-    $caPath = getenv('DB_SSL_CA') ?: ($_ENV['DB_SSL_CA'] ?? '/etc/ssl/certs/ca-certificates.crt');
-    if ($caPath && file_exists($caPath)) {
-        $options[PDO::MYSQL_ATTR_SSL_CA] = $caPath;
+    $caCandidates = array_filter([
+        getenv('DB_SSL_CA') ?: ($_ENV['DB_SSL_CA'] ?? null),
+        '/etc/ssl/certs/ca-certificates.crt',
+        '/etc/pki/tls/certs/ca-bundle.crt',
+        '/etc/ssl/cert.pem',
+    ]);
+    $caFound = null;
+    foreach ($caCandidates as $candidate) {
+        if (file_exists($candidate)) {
+            $caFound = $candidate;
+            break;
+        }
     }
+    $options[PDO::MYSQL_ATTR_SSL_CA] = $caFound ?: true;
     $options[PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT] = false;
 }
 
