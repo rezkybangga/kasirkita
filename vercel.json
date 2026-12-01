@@ -1,0 +1,27 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "api/*.php": {
+      "runtime": "vercel-php@0.7.4",
+      "includeFiles": "{admin/**,kitchen/**,pos/**,*.php}"
+    }
+  },
+  "routes": [
+    {
+      "src": "^/(assets|uploads)/(.*)",
+      "dest": "/$1/$2"
+    },
+    {
+      "src": "^/(manifest\\.json|sw\\.js|firebase-messaging-sw\\.js|flyer\\.html|icon-192\\.png|icon-512\\.png)$",
+      "dest": "/$1"
+    },
+    {
+      "src": "^/pos/manifest\\.json$",
+      "dest": "/pos/manifest.json"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/api/router.php"
+    }
+  ]
+}

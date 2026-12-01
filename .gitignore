@@ -1,0 +1,18 @@
+# Environment & secrets
+.env
+.env.*
+firebase-adminsdk.json
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.sublime-*
+
+# Logs & temporary files
+*.log
+npm-debug.log*
+vendor/
+node_modules/
+.vercel
