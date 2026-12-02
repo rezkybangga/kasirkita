@@ -25,7 +25,7 @@ $transfer_today = $pdo->query("SELECT SUM(total) FROM orders WHERE DATE(created_
 
 $history = $pdo->query("SELECT o.id, o.total, o.created_at, o.payment_method, c.name as customer_name, t.name as table_name FROM orders o LEFT JOIN customers c ON o.customer_id = c.id LEFT JOIN tables t ON o.table_id = t.id WHERE DATE(o.created_at) = '$today' AND o.user_id = $user_id ORDER BY o.id DESC")->fetchAll(PDO::FETCH_ASSOC);
 
-$best_sellers = $pdo->query("SELECT p.name, SUM(oi.quantity) as total_sold FROM order_items oi JOIN orders o ON oi.order_id = o.id JOIN products p ON oi.product_id = p.id WHERE DATE(o.created_at) = '$today' GROUP BY p.id ORDER BY total_sold DESC LIMIT 5")->fetchAll(PDO::FETCH_ASSOC);
+$best_sellers = $pdo->query("SELECT p.name, SUM(oi.quantity) as total_sold FROM order_items oi JOIN orders o ON oi.order_id = o.id JOIN products p ON oi.product_id = p.id WHERE DATE(o.created_at) = '$today' GROUP BY p.id, p.name ORDER BY total_sold DESC LIMIT 5")->fetchAll(PDO::FETCH_ASSOC);
 ?>
 <!DOCTYPE html>
 <html lang="id" x-data="posApp(
