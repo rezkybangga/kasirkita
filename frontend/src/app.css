@@ -1,0 +1,61 @@
+:root {
+  --svelte-orange: #ff3e00;
+  --svelte-amber: #ff7a00;
+  --soft-magenta: #cb0c9f;
+  --soft-purple: #7928ca;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+.svelte-gradient-primary {
+  background: linear-gradient(135deg, #ff3e00 0%, #cb0c9f 60%, #7928ca 100%);
+}
+
+.soft-gradient-primary {
+  background: linear-gradient(310deg, #7928ca 0%, #ff0080 100%);
+}
+
+.soft-gradient-svelte {
+  background: linear-gradient(135deg, #ff3e00 0%, #ff6b2b 100%);
+}
+
+.soft-gradient-dark {
+  background: linear-gradient(310deg, #141727 0%, #3a416f 100%);
+}
+
+.svelte-card {
+  border-radius: 1.25rem;
+  transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.svelte-card:hover {
+  box-shadow: 0 12px 28px -10px rgba(15, 23, 42, 0.08);
+}
+
+.dark .svelte-card:hover {
+  box-shadow: 0 14px 32px -10px rgba(0, 0, 0, 0.45);
+}
+
+/* Custom thin scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 62, 0, 0.6);
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}

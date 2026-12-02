@@ -6,3 +6,5 @@
 .env
 .env.*
 firebase-adminsdk.json
+frontend
+node_modules
