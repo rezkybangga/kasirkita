@@ -2,7 +2,7 @@
 .vscode
 .idea
 *.log
-database.sql
+*.sql
 .env
 .env.*
 firebase-adminsdk.json
